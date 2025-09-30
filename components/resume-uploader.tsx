@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { FileUp, X, FileText, Loader2 } from "lucide-react"
@@ -20,12 +20,18 @@ export function ResumeUploader({ onUpload, isLoading }: ResumeUploaderProps) {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [uploadProgress, setUploadProgress] = useState(0)
 
-  // Simulate progress when loading
-  if (isLoading && uploadProgress < 100) {
-    setTimeout(() => {
-      setUploadProgress((prev) => Math.min(prev + 5, 100))
-    }, 200)
-  }
+  // Use useEffect to handle progress simulation to avoid hydration issues
+  useEffect(() => {
+    let interval: NodeJS.Timeout
+    if (isLoading && uploadProgress < 100) {
+      interval = setInterval(() => {
+        setUploadProgress((prev) => Math.min(prev + 5, 100))
+      }, 200)
+    }
+    return () => {
+      if (interval) clearInterval(interval)
+    }
+  }, [isLoading, uploadProgress])
 
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault()
@@ -75,9 +81,16 @@ export function ResumeUploader({ onUpload, isLoading }: ResumeUploaderProps) {
     }
   }
 
+  // Reset progress when loading starts/stops
+  useEffect(() => {
+    if (!isLoading) {
+      setUploadProgress(0)
+    }
+  }, [isLoading])
+
   return (
-    <Card className="w-full overflow-hidden bg-white/90 backdrop-blur-sm border-none shadow-xl">
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-indigo-500"></div>
+    <Card className="w-full overflow-hidden bg-white/90 backdrop-blur-sm border-none shadow-xl" suppressHydrationWarning>
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500 via-amber-500 to-teal-500"></div>
       <CardHeader>
         <CardTitle className="text-2xl font-bold">Upload Resumes</CardTitle>
         <CardDescription>Upload PDF or DOCX resume files for analysis</CardDescription>
@@ -86,8 +99,8 @@ export function ResumeUploader({ onUpload, isLoading }: ResumeUploaderProps) {
         <div
           className={`border-2 border-dashed rounded-lg p-10 text-center transition-all duration-300 ${
             dragActive
-              ? "border-purple-400 bg-purple-50"
-              : "border-gray-300 hover:border-purple-300 hover:bg-purple-50/50"
+              ? "border-emerald-400 bg-emerald-50"
+              : "border-gray-300 hover:border-emerald-300 hover:bg-emerald-50/50"
           }`}
           onDragEnter={handleDrag}
           onDragOver={handleDrag}
@@ -101,14 +114,14 @@ export function ResumeUploader({ onUpload, isLoading }: ResumeUploaderProps) {
             }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
           >
-            <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-purple-100 to-indigo-100 rounded-full flex items-center justify-center">
-              <FileUp className="h-10 w-10 text-purple-500" />
+            <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-emerald-100 to-teal-100 rounded-full flex items-center justify-center">
+              <FileUp className="h-10 w-10 text-emerald-500" />
             </div>
             <p className="mt-2 text-base text-gray-600 font-medium">
               Drag and drop resume files, or{" "}
               <button
                 type="button"
-                className="text-purple-600 hover:text-purple-700 hover:underline font-semibold"
+                className="text-emerald-600 hover:text-emerald-700 hover:underline font-semibold"
                 onClick={() => fileInputRef.current?.click()}
               >
                 browse
@@ -135,7 +148,7 @@ export function ResumeUploader({ onUpload, isLoading }: ResumeUploaderProps) {
               className="mt-6 space-y-4 overflow-hidden"
             >
               <h3 className="text-sm font-medium flex items-center gap-2">
-                <FileText className="h-4 w-4 text-purple-500" />
+                <FileText className="h-4 w-4 text-emerald-500" />
                 Uploaded Files ({files.length})
               </h3>
               <ul className="space-y-2 max-h-60 overflow-y-auto pr-2">
@@ -146,11 +159,11 @@ export function ResumeUploader({ onUpload, isLoading }: ResumeUploaderProps) {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 20 }}
                     transition={{ delay: index * 0.05 }}
-                    className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-md border border-purple-100"
+                    className="flex items-center justify-between p-3 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-md border border-emerald-100"
                   >
                     <div className="flex items-center">
                       <div className="h-8 w-8 rounded-full bg-white flex items-center justify-center mr-3 shadow-sm">
-                        <FileText className="h-4 w-4 text-purple-500" />
+                        <FileText className="h-4 w-4 text-emerald-500" />
                       </div>
                       <span className="text-sm truncate max-w-[250px]">{file.name}</span>
                     </div>
@@ -171,13 +184,12 @@ export function ResumeUploader({ onUpload, isLoading }: ResumeUploaderProps) {
         {isLoading && (
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-6 space-y-2">
             <div className="flex justify-between text-sm">
-              <span className="font-medium text-purple-700">Analyzing resumes...</span>
-              <span className="text-indigo-600">{uploadProgress}%</span>
+              <span className="font-medium text-emerald-700">Analyzing resumes...</span>
+              <span className="text-teal-600">{uploadProgress}%</span>
             </div>
             <Progress
               value={uploadProgress}
-              className="h-2 bg-purple-100"
-              indicatorClassName="bg-gradient-to-r from-purple-500 to-indigo-500"
+              className="h-2 bg-emerald-100 [&>[data-state=complete]]:bg-gradient-to-r [&>[data-state=complete]]:from-emerald-500 [&>[data-state=complete]]:to-teal-500"
             />
             <p className="text-xs text-center text-gray-500 animate-pulse mt-2">
               Our AI is analyzing the content and matching with job requirements
@@ -189,7 +201,7 @@ export function ResumeUploader({ onUpload, isLoading }: ResumeUploaderProps) {
         <Button
           onClick={handleSubmit}
           disabled={files.length === 0 || isLoading}
-          className="w-full bg-gradient-to-r from-purple-500 via-pink-500 to-indigo-500 hover:from-purple-600 hover:via-pink-600 hover:to-indigo-600 transition-all duration-300 shadow-md"
+          className="w-full bg-gradient-to-r from-emerald-500 via-amber-500 to-teal-500 hover:from-emerald-600 hover:via-amber-600 hover:to-teal-600 transition-all duration-300 shadow-md"
         >
           {isLoading ? (
             <>

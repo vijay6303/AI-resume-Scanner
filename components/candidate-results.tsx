@@ -58,12 +58,12 @@ export function CandidateResults({ candidates, jobRequirements }: CandidateResul
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div className="md:col-span-2">
         <Card className="bg-white/90 backdrop-blur-sm border-none shadow-xl overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-pink-500 via-indigo-500 to-purple-500"></div>
+          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500 via-teal-500 to-emerald-500"></div>
           <CardHeader>
             <div className="flex justify-between items-center">
               <div>
                 <CardTitle className="text-2xl font-bold flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-pink-500" />
+                  <Sparkles className="h-5 w-5 text-amber-500" />
                   Candidate Rankings
                 </CardTitle>
                 <CardDescription>
@@ -73,7 +73,7 @@ export function CandidateResults({ candidates, jobRequirements }: CandidateResul
               <Button
                 variant="outline"
                 size="sm"
-                className="border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+                className="border-teal-200 hover:bg-teal-50 hover:text-teal-700"
               >
                 <Download className="h-4 w-4 mr-2" />
                 Export
@@ -81,11 +81,11 @@ export function CandidateResults({ candidates, jobRequirements }: CandidateResul
             </div>
 
             <div className="relative mt-4">
-              <Search className="absolute left-3 top-3 h-4 w-4 text-indigo-400" />
+              <Search className="absolute left-3 top-3 h-4 w-4 text-teal-400" />
               <input
                 type="text"
                 placeholder="Search candidates or skills..."
-                className="pl-10 h-12 w-full rounded-full border border-indigo-100 bg-white px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                className="pl-10 h-12 w-full rounded-full border border-teal-100 bg-white px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -105,8 +105,8 @@ export function CandidateResults({ candidates, jobRequirements }: CandidateResul
                 }}
                 className={`flex items-center gap-1 ${
                   sortBy === "score"
-                    ? "bg-gradient-to-r from-pink-500 to-indigo-500 hover:from-pink-600 hover:to-indigo-600"
-                    : "border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+                    ? "bg-gradient-to-r from-amber-500 to-teal-500 hover:from-amber-600 hover:to-teal-600"
+                    : "border-teal-200 hover:bg-teal-50 hover:text-teal-700"
                 }`}
               >
                 <BarChart3 className="h-4 w-4" />
@@ -127,8 +127,8 @@ export function CandidateResults({ candidates, jobRequirements }: CandidateResul
                 }}
                 className={`flex items-center gap-1 ${
                   sortBy === "experience"
-                    ? "bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600"
-                    : "border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+                    ? "bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600"
+                    : "border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
                 }`}
               >
                 Experience
@@ -148,8 +148,8 @@ export function CandidateResults({ candidates, jobRequirements }: CandidateResul
                 }}
                 className={`flex items-center gap-1 ${
                   sortBy === "education"
-                    ? "bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600"
-                    : "border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+                    ? "bg-gradient-to-r from-emerald-500 to-amber-500 hover:from-emerald-600 hover:to-amber-600"
+                    : "border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
                 }`}
               >
                 Education
@@ -174,8 +174,8 @@ export function CandidateResults({ candidates, jobRequirements }: CandidateResul
                       <div
                         className={`p-4 rounded-lg border cursor-pointer transition-all duration-200 ${
                           selectedCandidate?.id === candidate.id
-                            ? "border-indigo-300 bg-gradient-to-r from-indigo-50 to-purple-50 shadow-md"
-                            : "border-gray-200 hover:border-indigo-200 hover:bg-indigo-50/30"
+                            ? "border-teal-300 bg-gradient-to-r from-teal-50 to-emerald-50 shadow-md"
+                            : "border-gray-200 hover:border-teal-200 hover:bg-teal-50/30"
                         }`}
                         onClick={() => setSelectedCandidate(candidate)}
                       >
@@ -184,12 +184,12 @@ export function CandidateResults({ candidates, jobRequirements }: CandidateResul
                             <div
                               className={`rounded-full p-2 ${
                                 candidate.matchScore > 85
-                                  ? "bg-gradient-to-br from-pink-100 to-indigo-100"
-                                  : "bg-gradient-to-br from-indigo-100 to-purple-100"
+                                  ? "bg-gradient-to-br from-amber-100 to-teal-100"
+                                  : "bg-gradient-to-br from-teal-100 to-emerald-100"
                               }`}
                             >
                               <User
-                                className={`h-6 w-6 ${candidate.matchScore > 85 ? "text-pink-500" : "text-indigo-500"}`}
+                                className={`h-6 w-6 ${candidate.matchScore > 85 ? "text-amber-500" : "text-teal-500"}`}
                               />
                             </div>
                             <div>
@@ -204,9 +204,9 @@ export function CandidateResults({ candidates, jobRequirements }: CandidateResul
                             <div
                               className={`text-2xl font-bold ${
                                 candidate.matchScore > 85
-                                  ? "text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-indigo-500"
+                                  ? "text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-teal-500"
                                   : candidate.matchScore > 70
-                                    ? "text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-500"
+                                    ? "text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-emerald-500"
                                     : "text-gray-700"
                               }`}
                             >
@@ -225,11 +225,10 @@ export function CandidateResults({ candidates, jobRequirements }: CandidateResul
                           </div>
                           <Progress
                             value={(candidate.matchedSkills.length / jobRequirements.requiredSkills.length) * 100}
-                            className="h-2 bg-gray-100"
-                            indicatorClassName={`${
+                            className={`h-2 ${
                               candidate.matchScore > 85
-                                ? "bg-gradient-to-r from-pink-500 to-indigo-500"
-                                : "bg-gradient-to-r from-indigo-500 to-purple-500"
+                                ? "bg-gray-100 [&>div]:bg-gradient-to-r [&>div]:from-amber-500 [&>div]:to-teal-500"
+                                : "bg-gray-100 [&>div]:bg-gradient-to-r [&>div]:from-teal-500 [&>div]:to-emerald-500"
                             }`}
                           />
                         </div>
@@ -238,7 +237,7 @@ export function CandidateResults({ candidates, jobRequirements }: CandidateResul
                           {candidate.matchedSkills.map((skill) => (
                             <Badge
                               key={skill}
-                              className="bg-gradient-to-r from-indigo-100 to-purple-100 text-indigo-700 hover:from-indigo-200 hover:to-purple-200 border-none"
+                              className="bg-gradient-to-r from-teal-100 to-emerald-100 text-teal-700 hover:from-teal-200 hover:to-emerald-200 border-none"
                             >
                               {skill}
                             </Badge>

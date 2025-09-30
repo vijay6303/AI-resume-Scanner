@@ -31,26 +31,26 @@ export function CandidateDetail({ candidate, jobRequirements }: CandidateDetailP
 
   return (
     <Card className="bg-white/90 backdrop-blur-sm border-none shadow-xl overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-teal-500 via-emerald-500 to-amber-500"></div>
       <CardHeader className="pb-2">
         <div className="flex justify-between items-start">
           <CardTitle className="text-xl font-bold">{candidate.name}</CardTitle>
-          <Button variant="outline" size="sm" className="border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700">
+          <Button variant="outline" size="sm" className="border-teal-200 hover:bg-teal-50 hover:text-teal-700">
             <Download className="h-4 w-4 mr-2" />
             Resume
           </Button>
         </div>
         <div className="text-sm text-muted-foreground mt-1">{candidate.currentTitle}</div>
         <div className="flex flex-wrap gap-4 mt-4 text-sm">
-          <div className="flex items-center gap-1 text-indigo-600">
+          <div className="flex items-center gap-1 text-teal-600">
             <Mail className="h-4 w-4" />
             <span>{candidate.email}</span>
           </div>
-          <div className="flex items-center gap-1 text-purple-600">
+          <div className="flex items-center gap-1 text-emerald-600">
             <Phone className="h-4 w-4" />
             <span>{candidate.phone}</span>
           </div>
-          <div className="flex items-center gap-1 text-pink-600">
+          <div className="flex items-center gap-1 text-amber-600">
             <MapPin className="h-4 w-4" />
             <span>{candidate.location}</span>
           </div>
